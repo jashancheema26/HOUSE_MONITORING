@@ -24,6 +24,7 @@ app.get('/dashboard.html', (req, res) => res.sendFile(path.join(__dirname, 'dash
 // ==========================================
 // 2. TWILIO CONFIGURATION (Secured via .env)
 // ==========================================
+// Temporarily hardcode this just to test!
 const twilioClient = new twilio(
   process.env.TWILIO_ACCOUNT_SID, 
   process.env.TWILIO_AUTH_TOKEN
@@ -33,10 +34,11 @@ const TWILIO_PHONE_NUMBER = process.env.TWILIO_PHONE_NUMBER;
 const YOUR_PERSONAL_PHONE = process.env.YOUR_PERSONAL_PHONE; 
 
 // Separate cooldown timers for Calls and SMS
+// Separate cooldown timers for Calls and SMS
 let lastCallTime = 0;
 let lastSmsTime = 0;
-const CALL_COOLDOWN_MS = 60000; // 60 seconds
-const SMS_COOLDOWN_MS = 60000;  // 60 seconds
+const CALL_COOLDOWN_MS = 5000; // 5 seconds
+const SMS_COOLDOWN_MS = 5000;  // 5 seconds
 
 // ==========================================
 // 3. FIREBASE CONFIGURATION (Secured via .env)
@@ -73,6 +75,8 @@ onValue(sensorRef, (snapshot) => {
     // Define independent threshold conditions
     const isMq2Critical = mq2 > 1000;
     const isMq135Critical = mq135 > 1200;
+
+    
 
     const isMq2Warning = mq2 > 400 && mq2 <= 1000;
     const isMq135Warning = mq135 > 600 && mq135 <= 1200;
