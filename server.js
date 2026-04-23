@@ -37,8 +37,8 @@ const YOUR_PERSONAL_PHONE = process.env.YOUR_PERSONAL_PHONE;
 // Separate cooldown timers for Calls and SMS
 let lastCallTime = 0;
 let lastSmsTime = 0;
-const CALL_COOLDOWN_MS = 5000; // 5 seconds
-const SMS_COOLDOWN_MS = 5000;  // 5 seconds
+const CALL_COOLDOWN_MS = 60000;
+const SMS_COOLDOWN_MS = 60000;
 
 // ==========================================
 // 3. FIREBASE CONFIGURATION (Secured via .env)
