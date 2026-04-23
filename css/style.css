@@ -2220,39 +2220,44 @@ footer {
 }
 
 /* Extreme Mobile Nav Fixes (Phones under 480px) */
+/* Extreme Mobile Nav Fixes (Phones under 480px) */
 @media(max-width:480px) {
-  /* Hide the text, keep only the brand logo icon to save space */
+  /* Keep the brand name visible but shrink it slightly */
   .brand-name {
-    display: none; 
+    display: block !important; 
+    font-size: 15px;
+    white-space: nowrap; /* Prevents text from wrapping to two lines */
   }
   
   .nav-inner {
-    gap: 8px;
+    gap: 4px;
     justify-content: space-between;
   }
   
+  /* Shrink right-side controls to make room for the brand text */
   .nav-controls {
-    gap: 4px; /* Tighter spacing for small screens */
+    gap: 3px; 
   }
   
   .nav-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px; 
+    height: 30px;
+    font-size: 12px;
   }
   
   .hamburger {
-    padding: 8px;
+    padding: 6px;
     gap: 4px;
   }
   
   .hamburger span {
-    width: 16px; /* Slightly smaller hamburger lines */
+    width: 14px; 
   }
   
   .brand-mark {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
   }
 
   .nav-links,
